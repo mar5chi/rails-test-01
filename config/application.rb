@@ -8,6 +8,7 @@ Bundler.require(*Rails.groups)
 
 module V8app
   class Application < Rails::Application
+
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
@@ -23,5 +24,16 @@ module V8app
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    config.before_configuration do
+      env_file = Rails.root.join("config", "local_env.yml")
+
+      if File.exist?(env_file)
+        YAML.load_file(env_file).each do |key, value|
+          ENV[key.to_s] = value.to_s
+        end
+      end
+    end
   end
 end
+
